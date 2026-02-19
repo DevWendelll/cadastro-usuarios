@@ -1,5 +1,6 @@
 import './App.css'
 import { useState } from 'react'
+import UserCard from './components/UserCard'
 
 //COMPONENTE DO REACT - FUNÇÃO QUE RETORNA UM ELEMENTO JSX
 //FORA DO RETURN - LÓGICA, VARIÁVEIS, FUNÇÕES, ETC
@@ -16,12 +17,13 @@ function App() {
   function handlesubmit(event) {
     event.preventDefault();
     
-const newUser = {
+  const newUser = {
+        id:Date.now(), /*GERA UM ID ÚNICO PARA CADA USUÁRIO COM BASE NA DATA E HORA ATUAL*/
         name,
         email,
         age,
     }
-    setUsers(users=> [...users, newUser]) /*...spread operator - COPIA O ARRAY DE USUÁRIOS EXISTENTE E ADICIONA O NOVO USUÁRIO AO FINAL DO ARRAY*/
+    setUsers([...users, newUser]) /*...spread operator - COPIA O ARRAY DE USUÁRIOS EXISTENTE E ADICIONA O NOVO USUÁRIO AO FINAL DO ARRAY*/
   }
   
   return (
@@ -49,14 +51,11 @@ const newUser = {
 
       </form>
       <div className="user-list">
-        {/* user1, user2, user3 - VARIÁVEIS DE USUÁRIOS PARA RENDERIZAR A LISTA DE USUÁRIOS CADASTRADOS */}
+
         {users.map((user) => (
-          <div>
-            <p>{user.name}</p>
-            <p>{user.email}</p>
-            <p>{user.age}</p>
-          </div>
+            <UserCard key={user.id} user={user} />
         ))}
+
       </div>
     </div>
   )
